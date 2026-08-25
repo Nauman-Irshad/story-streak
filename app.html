@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Story Streak</title>
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 18" fill="none">
+              <path d="M2 2.5C5.2 1.2 8.2 2.2 12 4.2C15.8 2.2 18.8 1.2 22 2.5V15.2C18.8 13.9 15.8 14.9 12 16.9C8.2 14.9 5.2 13.9 2 15.2V2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M12 4.2V16.9" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+          </span>
+          <span class="brand-name">Story Streak</span>
+        </div>
+        <div class="topbar-right">
+          <div class="streak-chip" id="streakChip" title="Current streak">
+            <svg class="flame" width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2.5c.4 3.2-1.6 5-3.4 6.8C6.4 11.5 5 13.6 5 16.2A7 7 0 0 0 12 23a7 7 0 0 0 7-6.8c0-4.3-3.6-6.7-5.2-9.4C12.8 5.2 12.6 3.8 12 2.5Z" fill="currentColor"/>
+            </svg>
+            <span id="headerStreak">0</span>
+          </div>
+          <button type="button" class="icon-quiet" id="expandBtn" title="Open in a tab">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 5H5v4M15 5h4v4M15 19h4v-4M9 19H5v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="stage">
+        <section class="view" id="view-today">
+          <div class="hello">
+            <p class="eyebrow" id="greeting">Good morning</p>
+            <h1>Your daily story</h1>
+            <p class="lede" id="helloSub">The whole story is here. When you finish, tap Next story.</p>
+          </div>
+
+          <div class="pick-box hidden" id="pickBox">
+            <p class="eyebrow">Your interests</p>
+            <p class="lede">Pick how you want the story to feel.</p>
+            <div class="taste-grid" id="todayTasteGrid"></div>
+            <button type="button" class="cta" id="writeBtn" disabled>Write my story</button>
+          </div>
+
+          <article class="reader hidden" id="readerCard">
+            <div class="meta">
+              <p class="book" id="bookTitle"></p>
+              <p class="byline" id="bookByline"></p>
+            </div>
+            <div class="passage" id="passage"></div>
+            <div class="reader-foot">
+              <button type="button" class="cta" id="nextStoryBtn">
+                <span class="cta-label">Next story</span>
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <section class="view hidden" id="view-history">
+          <div class="hello compact">
+            <p class="eyebrow">Progress</p>
+            <h1>Your progress</h1>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-kicker">Current streak</span>
+              <div class="stat-val"><b id="statCurrent">0</b><small>days</small></div>
+            </div>
+            <div class="stat">
+              <span class="stat-kicker">Longest streak</span>
+              <div class="stat-val"><b id="statLongest">0</b><small>days</small></div>
+            </div>
+            <div class="stat">
+              <span class="stat-kicker">Stories read</span>
+              <div class="stat-val"><b id="statPassages">0</b><small>total</small></div>
+            </div>
+          </div>
+          <div class="block-head"><h2>Reading history</h2></div>
+          <div class="history-card">
+            <ul class="history-list" id="historyList"></ul>
+            <div class="empty hidden" id="historyEmpty">
+              <p class="empty-title">Your reading journey starts today.</p>
+              <p class="empty-copy">Finish a story and begin a streak.</p>
+              <button type="button" class="cta slim" data-go="today">Start reading</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view hidden" id="view-profile">
+          <div class="hello compact">
+            <p class="eyebrow">Profile</p>
+            <h1>Your interests</h1>
+            <p class="lede">These shape every story. Change them anytime.</p>
+          </div>
+          <div class="taste-grid" id="profileTasteGrid"></div>
+          <button type="button" class="cta" id="saveProfileBtn">Save interests</button>
+          <p class="fine" id="profileNote"></p>
+        </section>
+      </main>
+
+      <nav class="tabbar" aria-label="Primary">
+        <button type="button" class="tab is-active" data-view="today">Today</button>
+        <button type="button" class="tab" data-view="history">History</button>
+        <button type="button" class="tab" data-view="profile">Profile</button>
+      </nav>
+    </div>
+
+    <script src="js/generate.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

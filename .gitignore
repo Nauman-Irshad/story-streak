@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+js/books.js
+js/model.js
+js/passages.js
+store-assets/generate_store_images.py

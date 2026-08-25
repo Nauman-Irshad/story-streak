@@ -1,0 +1,23 @@
+STORY STREAK — load this folder in Chrome
+========================================
+
+1. Open Chrome and go to:  chrome://extensions
+2. Turn on  Developer mode  (top right).
+3. Click  Load unpacked.
+4. Select this folder:
+
+     story-streak
+
+   (the folder that contains manifest.json — not a zip, not a parent folder)
+
+5. Pin the extension from the puzzle icon, then click it.
+
+That’s it. No build step, no server, no account.
+
+What you get
+- Today: one original story, shown in full
+- Next story → a new original story
+- History: streak
+- Profile: your interests
+
+Everything is stored only on this computer (chrome.storage.local).
